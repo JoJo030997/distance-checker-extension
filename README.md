@@ -1,5 +1,7 @@
 # Distance Checker (Chrome Extension)
 
+![Distance Checker Popup Screenshot](docs/screenshot.png)
+
 A lightweight Manifest V3 Chrome extension that calculates the driving distance between two addresses right from the browser popup or side panel using OpenStreetMap Nominatim geocoding.
 
 ## Features
