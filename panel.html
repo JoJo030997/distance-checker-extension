@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 20px 16px;
+    }
+
+    h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #00d4ff;
+      margin-bottom: 18px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #16213e;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #00d4ff;
+    }
+
+    input[type="text"]::placeholder {
+      color: #555;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    #calcBtn {
+      background: #00d4ff;
+      color: #1a1a2e;
+    }
+
+    #calcBtn:hover {
+      background: #00b8d9;
+    }
+
+    #calcBtn:active {
+      transform: scale(0.98);
+    }
+
+    #calcBtn:disabled {
+      background: #444;
+      color: #888;
+      cursor: not-allowed;
+    }
+
+    #clearBtn {
+      background: transparent;
+      border: 1px solid #333;
+      color: #888;
+      margin-top: 8px;
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    #clearBtn:hover {
+      border-color: #666;
+      color: #ccc;
+    }
+
+    #result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #16213e;
+      border: 1px solid #333;
+      text-align: center;
+      font-size: 13px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.5;
+    }
+
+    #result.success {
+      border-color: #00d4ff;
+    }
+
+    #result.error {
+      border-color: #ff4757;
+      color: #ff6b7a;
+    }
+
+    .distance-big {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00d4ff;
+    }
+
+    .distance-detail {
+      font-size: 12px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid #333;
+      border-top-color: #00d4ff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .history {
+      margin-top: 20px;
+      border-top: 1px solid #333;
+      padding-top: 14px;
+    }
+
+    .history h2 {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .history-item {
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .history-item .dist {
+      color: #00d4ff;
+      font-weight: 600;
+    }
+
+    .history-item .addrs {
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <h1>📍 Distance Checker</h1>
+
+  <div class="input-group">
+    <label>Address 1</label>
+    <input type="text" id="addr1" placeholder="e.g. 123 Main St, Denver, CO">
+  </div>
+
+  <div class="input-group">
+    <label>Address 2</label>
+    <input type="text" id="addr2" placeholder="e.g. 456 Oak Ave, Aurora, CO">
+  </div>
+
+  <button id="calcBtn">Get Distance</button>
+  <button id="clearBtn">Clear</button>
+
+  <div id="result" style="display:none;"></div>
+
+  <div class="history" id="historySection" style="display:none;">
+    <h2>Recent</h2>
+    <div id="historyList"></div>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</html>

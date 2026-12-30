@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #00d4ff;
+      margin-bottom: 14px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #16213e;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #00d4ff;
+    }
+
+    input[type="text"]::placeholder {
+      color: #555;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    #calcBtn {
+      background: #00d4ff;
+      color: #1a1a2e;
+    }
+
+    #calcBtn:hover {
+      background: #00b8d9;
+    }
+
+    #calcBtn:active {
+      transform: scale(0.98);
+    }
+
+    #calcBtn:disabled {
+      background: #444;
+      color: #888;
+      cursor: not-allowed;
+    }
+
+    #result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #16213e;
+      border: 1px solid #333;
+      text-align: center;
+      font-size: 13px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.5;
+    }
+
+    #result.success {
+      border-color: #00d4ff;
+    }
+
+    #result.error {
+      border-color: #ff4757;
+      color: #ff6b7a;
+    }
+
+    .distance-big {
+      font-size: 22px;
+      font-weight: 700;
+      color: #00d4ff;
+    }
+
+    .distance-detail {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid #333;
+      border-top-color: #00d4ff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>📍 Distance Checker</h1>
+
+  <div class="input-group">
+    <label>Address 1</label>
+    <input type="text" id="addr1" placeholder="e.g. 123 Main St, Denver, CO">
+  </div>
+
+  <div class="input-group">
+    <label>Address 2</label>
+    <input type="text" id="addr2" placeholder="e.g. 456 Oak Ave, Aurora, CO">
+  </div>
+
+  <button id="calcBtn">Get Distance</button>
+
+  <div id="result" style="display:none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
